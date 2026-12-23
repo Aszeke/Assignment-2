@@ -29,9 +29,7 @@ EAX, AX and AL are not separate registers, because they are all parts of one reg
 ### Task 1: loading values of different sizes
 
 RAX had 100 (`0x64`) in it. After I moved `byte_data` into AL, the last byte `0x64` simply became `0x3A`, because AL is the last 8 bits of RAX.
-
-![Values before the AL load](docs/screenshots/01_task1_before.png)
-![Values after Task 1](docs/screenshots/02_task1_after.png)
+png)
 
 ### Task 2: changing part of a register
 
@@ -44,10 +42,6 @@ RAX had 100 (`0x64`) in it. After I moved `byte_data` into AL, the last byte `0x
 
 After step 1 the parts are EAX = `0x9ABCDEF0`, AX = `0xDEF0`, AH = `0xDE` and AL = `0xF0`.
 
-![RAX after the 64-bit load](docs/screenshots/03_rax_initial.png)
-![RAX after writing AL](docs/screenshots/04_rax_after_al.png)
-![RAX after writing AX](docs/screenshots/05_rax_after_ax.png)
-![RAX after writing EAX](docs/screenshots/06_rax_after_eax.png)
 
 When we write to EAX, the upper 32 bits of RAX become zeros. This makes the work easier for the processor: it does not have to wait for the old value of RAX and join it with the new one. Writing to AX or AL is different, the other bits stay the same.
 
@@ -59,7 +53,6 @@ The other registers follow the same rules. All three start as `0x111122223333444
 | `mov cx, 0xBBBB` | RCX = `0x111122223333BBBB` |
 | `mov edx, 0xCCCCCCCC` | RDX = `0x00000000CCCCCCCC` |
 
-![RBX, RCX and RDX after partial writes](docs/screenshots/07_other_registers.png)
 
 ### Special-purpose registers
 
@@ -74,10 +67,6 @@ The other registers follow the same rules. All three start as `0x111122223333444
 | SS | Stack segment. Its base is also treated as 0. |
 | ES | Extra segment, used by string instructions in older modes. Its base is treated as 0. |
 
->  **[5]** Какие регистры для вычислений, а какие особые? Как меняется RIP после команды? (mov al: 6 байт, mov dx: 7, mov rax с большой константой: 10)
-
-![RIP, RSP and RFLAGS before one step](docs/screenshots/08_rip_before.png)
-![RIP, RSP and RFLAGS after one step](docs/screenshots/09_rip_after.png)
 
 ## C. Addressing Modes
 
@@ -89,9 +78,7 @@ The other registers follow the same rules. All three start as `0x111122223333444
 | `mov rcx, 100` | RCX | constant 100 | immediate |
 | `mov rdx, 0x1234` | RDX | constant `0x1234` | immediate |
 
->  **[6]** Чем регистровый операнд отличается от константы?
 
-![Register and immediate addressing](docs/screenshots/10_register_immediate.png)
 
 ### Memory operands
 
@@ -118,7 +105,6 @@ effective address = base + index * scale + displacement
 
 >  **[7]** Чем lea отличается от mov? Почему индекс умножаем на 8?
 
-![Array and stored values in memory](docs/screenshots/11_memory_addressing.png)
 
 ## D. Processor Flags
 
@@ -135,20 +121,6 @@ effective address = base + index * scale + displacement
 
 The assignment mentions four experiments: the carry and sign experiments share the same subtraction, which gives three rows. In RFLAGS, CF is bit 0, ZF is bit 6, SF is bit 7 and OF is bit 11. The saved values also contain flags that are not studied here, such as PF, AF and IF.
 
->  **[8]** Почему после 25 - 25 загорелся ZF?
-
-![Flags after 25 - 25](docs/screenshots/12_flags_zero.png)
-
->  **[9]** Почему после 3 - 5 горят CF и SF, а OF нет? (0xFFFE = 65534 без знака = -2 со знаком)
-
-![Flags after 3 - 5](docs/screenshots/13_flags_borrow.png)
-
->  **[10]** Почему после 127 + 1 горит OF, а CF нет?
-
-![Flags after 127 + 1](docs/screenshots/14_flags_overflow.png)
-
->  **[11]** Главная разница между CF и OF своими словами. Почему три опыта дали разные флаги?
-
 `mov` does not change the flags, so the program can store the result first and then save RFLAGS with `pushfq` and `pop`.
 
 ## E. Bitwise Operations
@@ -162,13 +134,6 @@ The assignment mentions four experiments: the carry and sign experiments share t
 
 Bits are numbered from 0 on the right.
 
->  **[12]** Что делает каждая операция AND, OR, XOR, NOT и где пригодится? Почему NOT не меняет флаги и как это видно в программе?
-
-![AND result](docs/screenshots/15_and.png)
-![OR result](docs/screenshots/16_or.png)
-![XOR result](docs/screenshots/17_xor.png)
-![NOT result](docs/screenshots/18_not.png)
-![All results in memory](docs/screenshots/19_results_memory.png)
 
 ## F. Instructions to Compile and Run
 
